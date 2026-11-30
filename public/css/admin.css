@@ -1,0 +1,250 @@
+.admin-body .header-search,
+.admin-body .fav-wrapper{
+    visibility:hidden;
+}
+.admin-body .header-center-right{
+    position:relative;
+}
+.header-admin-title{
+    position:absolute;
+    left:0;
+    top:50%;
+    transform:translateY(-50%);
+    white-space:nowrap;
+}
+.admin-section{
+    display:flex;
+    flex-direction:column;
+    gap:1.04vw;
+    align-self:flex-start;
+    width:72vw;
+    margin-left:23vw;
+}
+.admin-title-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.admin-title-row h2{
+    font-size:1.56vw;
+}
+.admin-table{
+    width:100%;
+    table-layout:fixed;
+    border-collapse:collapse;
+    background:var(--gray-light);
+    border-radius:0.31vw;
+}
+.admin-table th,
+.admin-table td{
+    padding:0.78vw 0.6vw;
+    border-bottom:1px solid var(--border);
+    font-size:0.94vw;
+    text-align:left;
+    vertical-align:middle;
+    overflow-wrap:anywhere;
+}
+.admin-table th{
+    color:var(--text-secondary);
+    font-weight:normal;
+}
+.admin-thumb{
+    width:10vw;
+    height:6.5vw;
+    object-fit:cover;
+    border-radius:0.31vw;
+}
+.admin-news-title{
+    font-size:1.04vw;
+    font-weight:600;
+}
+.admin-news-text{
+    margin-top:0.31vw;
+    color:var(--text-secondary);
+    font-size:0.83vw;
+    line-height:1.4;
+}
+.admin-actions{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0.4vw;
+    width:100%;
+}
+.admin-actions form{
+    margin:0;
+}
+.admin-actions .upload-photo-btn{
+    width:100%;
+    padding:0.62vw 0.2vw;
+    font-size:0.73vw;
+}
+.admin-title-right{
+    display:flex;
+    align-items:center;
+    gap:1.04vw;
+}
+.admin-filter{
+    margin:0;
+}
+.admin-filter select,
+.feedback-form-box select{
+    padding:0.73vw 1vw;
+    background:var(--gray-light);
+    border:0.05vw solid var(--gray);
+    border-radius:0.31vw;
+    color:var(--black);
+    font-size:0.83vw;
+    cursor:pointer;
+}
+.admin-status{
+    font-size:0.83vw;
+}
+.admin-status-pending{
+    color:var(--yellow-active);
+}
+.admin-status-approved{
+    color:#4CAF50;
+}
+.admin-status-rejected{
+    color:#D93025;
+}
+.admin-success{
+    background:#4CAF50;
+}
+.admin-success:hover{
+    background:#3D8B40;
+}
+.admin-danger{
+    background:#D93025;
+}
+.admin-danger:hover{
+    background:#B3261E;
+}
+.admin-modal{
+    width:51.4vw;
+    max-width:96vw;
+    margin:auto;
+    padding:0;
+    background:transparent;
+    color:var(--black);
+    overflow:visible;
+}
+.admin-modal::backdrop{
+    background:var(--black-alpha-50);
+}
+@media (max-width: 768px){
+    .admin-section{
+        width:92vw;
+        margin-left:0;
+        align-self:center;
+        gap:16px;
+    }
+    .admin-actions{
+        width:auto;
+        grid-template-columns:1fr;
+    }
+    .admin-actions .upload-photo-btn{
+        padding:8px 10px;
+        font-size:13px;
+    }
+    .admin-filter select{
+        padding:8px 10px;
+        font-size:14px;
+    }
+    .admin-status{
+        font-size:13px;
+    }
+    .admin-title-row{
+        flex-wrap:wrap;
+        gap:10px;
+    }
+    .admin-title-row h2{
+        font-size:22px;
+    }
+    .admin-table th,
+    .admin-table td{
+        padding:10px;
+        font-size:14px;
+    }
+    .admin-thumb{
+        width:70px;
+        height:50px;
+    }
+    .admin-news-title{
+        font-size:15px;
+    }
+    .admin-news-text{
+        font-size:13px;
+    }
+    .admin-modal{
+        width:96vw;
+    }
+    .header-admin-title{
+        position:static;
+        transform:none;
+        font-size:16px;
+    }
+}
+.admin-thumb-large{
+    width:12vw;
+    height:8vw;
+}
+.admin-detail{
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:1.04vw;
+}
+.admin-detail-meta{
+    color:var(--text-secondary);
+    font-size:0.83vw;
+}
+.admin-detail-text{
+    font-size:0.94vw;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+}
+@media (max-width: 768px){
+    .admin-table,
+    .admin-table tbody,
+    .admin-table tr,
+    .admin-table td{
+        display:block;
+        width:100%;
+    }
+    .admin-table thead{
+        display:none;
+    }
+    .admin-table tr{
+        padding:10px 4px;
+        border-bottom:1px solid var(--border);
+    }
+    .admin-table td{
+        padding:6px 10px;
+        border:none;
+    }
+    .admin-thumb-large{
+        width:140px;
+        height:95px;
+    }
+    .admin-detail{
+        gap:12px;
+    }
+    .admin-detail-meta{
+        font-size:13px;
+    }
+    .admin-detail-text{
+        font-size:15px;
+    }
+}
+.feedback-form-box select{
+    width:100%;
+}
+.admin-modal-narrow{
+    width:30vw;
+}
+@media (max-width: 768px){
+    .admin-modal-narrow{
+        width:96vw;
+    }
+}

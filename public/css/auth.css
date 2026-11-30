@@ -1,0 +1,45 @@
+.auth-errors{
+    display:flex;
+    flex-direction:column;
+    gap:0.31vw;
+}
+.auth-errors p{
+    margin:0;
+    color:#d93025;
+    font-size:0.73vw;
+}
+@media (max-width: 768px){
+    .auth-errors p{
+        font-size:16px;
+    }
+}
+@media (max-width: 480px){
+    .auth-errors p{
+        font-size:14px;
+    }
+}
+.form-status{
+    color:#2e7d32;
+    font-size:0.73vw;
+}
+@media (max-width: 768px){
+    .form-status{
+        font-size:16px;
+    }
+}
+@media (max-width: 480px){
+    .form-status{
+        font-size:14px;
+    }
+}
+.field-error{
+    margin-top:-0.52vw;
+    color:#d93025;
+    font-size:0.73vw;
+}
+@media (max-width: 768px){
+    .field-error{
+        margin-top:-8px;
+        font-size:14px;
+    }
+}

@@ -1,0 +1,154 @@
+.monthForecast-section{
+    width:51.4vw;
+    display:flex;
+    flex-direction:column;
+    gap:1.04vw;
+}
+.monthForecastWrapper{
+    background:var(--gray-light);
+    border-radius:0.31vw;
+    padding:1.04vw;
+    display:flex;
+    flex-direction:column;
+}
+.monthTable{
+    background:var(--white);
+    border:0.05vw solid var(--black);
+    border-radius:0.1vw;
+}
+.monthWeekHeader{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    background:var(--white);
+    border-bottom:0.05vw solid var(--black);
+}
+.weekDay{
+    font-size: 1vw;
+    text-align:center;
+    font-weight:bold;
+    padding:0.62vw;
+    border-right:0.1vw solid var(--black);
+}
+.weekDay:nth-child(7){
+    border-right:none;
+}
+.monthCalendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+}
+.monthDayCell{
+    background:var(--white);
+    padding:0.52vw;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.31vw;
+    border-right:0.05vw solid var(--black);
+    border-bottom:0.05vw solid var(--black);
+    text-decoration:none;
+    color:inherit;
+}
+
+.monthDayCell:hover{
+    background:var(--hover-light);
+}
+.monthDayCell:active{
+    background:var(--active-light);
+}
+.monthDayCell:hover .monthDate{
+    color:var(--black);
+}
+.monthDayCell:nth-child(7n){
+    border-right:none;
+}
+.monthDate{
+    display:block;
+    padding:0.52vw;
+    width:100%;
+    text-align:center;
+    font-size:0.78vw;
+    color:var(--blue-main);
+}
+.monthIcon{
+    width:2.19vw;
+    height:2.19vw;
+    object-fit:contain;
+}
+.monthTemp{
+    font-size:0.73vw;
+    text-align:center;
+    color:var(--text-secondary);
+}
+.monthInnerDivider{
+    height:0.1vw;
+    background:var(--black);
+    margin-left:-0.52vw;
+    margin-right:-0.52vw;
+}
+.monthDayContent{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.31vw;
+}
+@media (max-width: 768px) {
+    .monthForecast-section {
+        width: 100%;
+    }
+    .monthForecastWrapper {
+        padding: 1.5vw;
+    }
+    .monthTable {
+        width: 100%;
+    }
+    .weekDay {
+        font-size: 1.8vw;
+        padding: 0.8vw;
+    }
+    .monthDate {
+        font-size: 1.1vw;
+        padding: 0.3vw;
+        white-space: nowrap;
+    }
+    .monthIcon {
+        width: 2.5vw;
+        height: 2.5vw;
+    }
+    .monthTemp {
+        font-size: 1.1vw;
+    }
+    .monthDayCell {
+        gap: 0.5vw;
+    }
+}
+@media (max-width: 480px) {
+    .monthForecast-section {
+        width: 100%;
+        padding: 0 25px;
+    }
+    .monthForecastWrapper {
+        padding: 2vw;
+    }
+    .weekDay {
+        font-size: 2.2vw;
+        padding: 1.5vw;
+    }
+    .monthCalendar {
+        grid-template-columns: repeat(7, 1fr);
+    }
+    .monthDayCell {
+        gap: 1vw;
+    }
+    .monthDate {
+        font-size: 1.5vw;
+        padding: 1vw;
+        white-space: nowrap;
+    }
+    .monthIcon {
+        width: 4vw;
+        height: 4vw;
+    }
+    .monthTemp {
+        font-size: 1.6vw;
+    }
+}

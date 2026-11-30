@@ -1,0 +1,60 @@
+.fav-city{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:0.52vw;
+}
+.fav-city a{
+    flex:1;
+    color:inherit;
+    text-decoration:none;
+}
+.fav-city form{
+    margin:0;
+}
+.fav-city-remove{
+    padding:0 0.26vw;
+    background:transparent;
+    border:none;
+    color:inherit;
+    font-size:0.94vw;
+    line-height:1;
+    cursor:pointer;
+}
+.fav-current-btn{
+    width:100%;
+    margin-top:0.52vw;
+    padding:0.31vw 0.52vw;
+    background:var(--blue-main);
+    border:none;
+    border-radius:0.31vw;
+    color:var(--white);
+    font-size:0.73vw;
+    cursor:pointer;
+}
+.fav-message{
+    margin-top:0.52vw;
+}
+.fav-message p{
+    font-size:0.65vw;
+}
+.fav-status{
+    margin-top:0.52vw;
+    font-size:0.65vw;
+    color:var(--text-secondary);
+}
+@media (max-width: 768px){
+    .fav-current-btn{
+        font-size:14px;
+        padding:8px 10px;
+        border-radius:8px;
+    }
+    .fav-city-remove{
+        font-size:18px;
+        padding:0 6px;
+    }
+    .fav-message p,
+    .fav-status{
+        font-size:13px;
+    }
+}

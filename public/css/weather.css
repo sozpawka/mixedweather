@@ -1,0 +1,41 @@
+.weather-source{
+    margin-top:0.52vw;
+    color:var(--text-secondary);
+    font-size:0.65vw;
+    text-align:right;
+}
+.weather-source a{
+    color:inherit;
+    text-decoration:underline;
+}
+.weather-error{
+    padding:1.04vw;
+    background:var(--gray-light);
+    border-radius:0.31vw;
+    color:var(--text-secondary);
+    font-size:0.83vw;
+}
+@media (max-width: 768px){
+    .weather-source{
+        margin-top:8px;
+        font-size:12px;
+    }
+    .weather-error{
+        padding:16px;
+        border-radius:8px;
+        font-size:15px;
+    }
+}
+.monthNorm{
+    opacity:0.6;
+}
+.monthDayCell .monthDate{
+    color:var(--text-secondary);
+}
+.monthDayCell.monthToday .monthDate{
+    color:var(--black);
+    font-weight:600;
+}
+.monthDayCell[data-modal]{
+    cursor:pointer;
+}

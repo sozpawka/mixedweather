@@ -1,0 +1,107 @@
+.news-section{
+    width:51.4vw;
+    gap:1.04vw;
+}
+.news-section h2 {
+  padding: 0 0 1.04vw 0;
+}
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.04vw;
+}
+.news-item{
+    position:relative;
+    border-radius:0.31vw;
+    background:var(--gray-light) url('../img/upload.png') center/cover no-repeat;
+    text-decoration:none;
+    color:var(--white);
+    min-height:15vw;
+}
+.news-item::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:transparent;
+    z-index:1;
+}
+.news-item:hover::before{
+    background:rgba(0,0,0,0.5);
+}
+.news-item:active::before{
+    background:rgba(0,0,0,0.7);
+}
+.news-item-content{
+    position:relative;
+    z-index:1;
+    padding:1.5vw;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    background:rgba(31,31,31,0.7);
+}
+.news-item h3{
+    font-size:1.25vw;
+    padding-bottom:0.52vw;
+    color:var(--white);
+    line-height:1.3;
+}
+.news-item p{
+    font-size:0.94vw;
+    color:var(--gray-light);
+    line-height:1.4;
+}
+.news-item-full{
+    grid-column:1 / -1;
+    min-height:25vw;
+}
+.news-item-half{
+    grid-column:span 2;
+    min-height:15vw;
+}
+.news-item-wide{
+    grid-column:span 2;
+    min-height:15vw;
+}
+@media (max-width: 768px) {
+    .news-section {
+        width: 100%;
+        gap: 2vw;
+        padding: 0 10px;
+    }
+    .news-section h2 {
+        font-size: 3vw;
+        padding: 2vw 0;
+    }
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2vw;
+    }
+    .news-item {
+        min-height: 30vw;
+        border-radius: 0.6vw;
+    }
+    .news-item-content {
+        padding: 3vw;
+    }
+    .news-item h3 {
+        font-size: 2.5vw;
+        padding-bottom: 1vw;
+    }
+    .news-item p {
+        font-size: 1.9vw;
+    }
+    .news-item-full {
+        grid-column: 1 / -1;
+        min-height: 50vw;
+    }
+    .news-item-half,
+    .news-item-wide {
+        grid-column: span 2;
+        min-height: 40vw;
+    }
+    .news-grid .news-item:nth-last-child(-n+3) {
+        display: none;
+    }
+}
