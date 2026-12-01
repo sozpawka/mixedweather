@@ -10,7 +10,9 @@ class EnsureAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->role?->name === 'admin', 403);
+        if ($request->user()?->role?->name !== 'admin') {
+            return redirect('/')->with('alert', 'У вас нет доступа к административной панели.');
+        }
 
         return $next($request);
     }

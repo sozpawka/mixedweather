@@ -70,7 +70,7 @@
         <div class="news-box">
             <div class="upload-image-box">
                 <img src="{{ asset('img/jpg/upload.jpg') }}" class="upload-preview" id="preview" alt="upload">
-                <input type="file" id="newsImage" name="photo" form="uploadForm" accept="image/*">
+                <input type="file" id="newsImage" name="photo" form="uploadForm" accept="image/*" required>
                 <div class="upload-overlay-text">Загрузить фото</div>
                 @error('photo', 'gallery')<div class="field-error">{{ $message }}</div>@enderror
             </div>
@@ -78,9 +78,9 @@
                 <h3>Расскажите о себе подробнее, чтобы мы могли с вами связаться</h3>
                 <form id="uploadForm" method="POST" action="{{ route('gallery.store') }}" enctype="multipart/form-data">
                     @csrf
-                    <input type="text" name="name" placeholder="Как к вам обращаться" value="{{ auth()->check() ? auth()->user()->name : ($galleryErrors ? old('name') : '') }}"@auth readonly @endauth>
+                    <input type="text" name="name" required maxlength="100" placeholder="Как к вам обращаться" value="{{ auth()->check() ? auth()->user()->name : ($galleryErrors ? old('name') : '') }}"@auth readonly @endauth>
                     @error('name', 'gallery')<div class="field-error">{{ $message }}</div>@enderror
-                    <input type="email" name="email" placeholder="Ваша почта" value="{{ auth()->check() ? auth()->user()->email : ($galleryErrors ? old('email') : '') }}"@auth readonly @endauth>
+                    <input type="email" name="email" required maxlength="255" placeholder="Ваша почта" value="{{ auth()->check() ? auth()->user()->email : ($galleryErrors ? old('email') : '') }}"@auth readonly @endauth>
                     @error('email', 'gallery')<div class="field-error">{{ $message }}</div>@enderror
                     <button type="submit">Отправить фото</button>
                 </form>

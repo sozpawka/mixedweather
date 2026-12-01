@@ -36,8 +36,12 @@ Route::view('/agreement', 'agreement')->name('agreement');
 Route::view('/privacy', 'privacy')->name('privacy');
 Route::view('/sources', 'sources')->name('sources');
 
-Route::post('/register', [AuthController::class, 'register'])->name('register');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware('throttle:10,1')
+    ->name('register');
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:10,1')
+    ->name('login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::post('/forgot-password', [PasswordRecoveryController::class, 'sendCode'])

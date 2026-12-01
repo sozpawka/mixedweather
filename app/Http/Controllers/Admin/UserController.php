@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -38,7 +39,7 @@ class UserController extends Controller
         $data = $request->validateWithBag('user_create', [
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8'],
+            'password' => ['required', 'string', Password::min(8)->letters()->numbers()],
             'role' => ['required', 'in:user,admin'],
         ], [
             'name.required' => 'Введите имя.',
@@ -48,6 +49,8 @@ class UserController extends Controller
             'email.unique' => 'Пользователь с такой почтой уже зарегистрирован.',
             'password.required' => 'Введите пароль.',
             'password.min' => 'Пароль должен быть не короче 8 символов.',
+            'password.letters' => 'Пароль должен содержать хотя бы одну букву.',
+            'password.numbers' => 'Пароль должен содержать хотя бы одну цифру.',
             'role.in' => 'Выберите роль из списка.',
         ]);
 

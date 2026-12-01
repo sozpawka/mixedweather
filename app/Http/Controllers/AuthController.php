@@ -6,6 +6,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -14,7 +15,7 @@ class AuthController extends Controller
         $data = $request->validateWithBag('register', [
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'confirmed', Password::min(8)->letters()->numbers()],
         ], [
             'name.required' => 'Введите имя.',
             'name.max' => 'Имя не должно быть длиннее 100 символов.',
@@ -24,6 +25,8 @@ class AuthController extends Controller
             'email.unique' => 'Пользователь с такой почтой уже зарегистрирован.',
             'password.required' => 'Введите пароль.',
             'password.min' => 'Пароль должен быть не короче 8 символов.',
+            'password.letters' => 'Пароль должен содержать хотя бы одну букву.',
+            'password.numbers' => 'Пароль должен содержать хотя бы одну цифру.',
             'password.confirmed' => 'Пароли не совпадают.',
         ]);
 

@@ -26,7 +26,7 @@
                             <form class="fav-add-city" method="POST" action="{{ route('favorites.store') }}">
                                 @csrf
                                 <button class="fav-add-btn">+</button>
-                                <input type="text" name="city" placeholder="Впишите город для добавления" value="{{ $errors->hasBag('favorites') ? old('city') : '' }}">
+                                <input type="text" name="city" required minlength="2" maxlength="100" placeholder="Впишите город для добавления" value="{{ $errors->hasBag('favorites') ? old('city') : '' }}">
                             </form>
                             @if($errors->hasBag('favorites'))
                                 <div class="auth-errors fav-message">
@@ -112,8 +112,8 @@
                         @endforeach
                     </div>
                 @endif
-                <input type="email" name="email" placeholder="Почта" value="{{ $errors->hasBag('login') ? old('email') : '' }}">
-                <input type="password" name="password" placeholder="Пароль">
+                <input type="email" name="email" required maxlength="255" placeholder="Почта" value="{{ $errors->hasBag('login') ? old('email') : '' }}">
+                <input type="password" name="password" required placeholder="Пароль">
                 <button class="login-submit">Войти</button>
             </form>
             <button class="register-btn">Регистрация</button>
@@ -135,10 +135,10 @@
                         @endforeach
                     </div>
                 @endif
-                <input type="text" name="name" placeholder="Имя" value="{{ $errors->hasBag('register') ? old('name') : '' }}">
-                <input type="email" name="email" placeholder="Почта" value="{{ $errors->hasBag('register') ? old('email') : '' }}">
-                <input type="password" name="password" placeholder="Пароль">
-                <input type="password" name="password_confirmation" placeholder="Повторите пароль">
+                <input type="text" name="name" required maxlength="100" placeholder="Имя" value="{{ $errors->hasBag('register') ? old('name') : '' }}">
+                <input type="email" name="email" required maxlength="255" placeholder="Почта" value="{{ $errors->hasBag('register') ? old('email') : '' }}">
+                <input type="password" name="password" required minlength="8" pattern="(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d).{8,}" title="Минимум 8 символов, должны быть буквы и цифры" placeholder="Пароль">
+                <input type="password" name="password_confirmation" required minlength="8" placeholder="Повторите пароль">
                 <button class="register-submit">Зарегистрироваться</button>
             </form>
             <button class="back-login">Назад</button>
@@ -155,7 +155,7 @@
                         @endforeach
                     </div>
                 @endif
-                <input type="email" name="email" placeholder="Электронная почта" value="{{ $errors->hasBag('forgot') ? old('email') : '' }}">
+                <input type="email" name="email" required maxlength="255" placeholder="Электронная почта" value="{{ $errors->hasBag('forgot') ? old('email') : '' }}">
                 <button class="login-submit">Получить код</button>
             </form>
         </div>
@@ -171,7 +171,7 @@
                         @endforeach
                     </div>
                 @endif
-                <input type="text" name="code" placeholder="Код из почты" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+                <input type="text" name="code" required pattern="\d{6}" title="Код состоит из 6 цифр" placeholder="Код из почты" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
                 <button class="login-submit">Подтвердить</button>
             </form>
         </div>
@@ -187,8 +187,8 @@
                         @endforeach
                     </div>
                 @endif
-                <input type="password" name="password" placeholder="Новый пароль">
-                <input type="password" name="password_confirmation" placeholder="Повторите пароль">
+                <input type="password" name="password" required minlength="8" pattern="(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d).{8,}" title="Минимум 8 символов, должны быть буквы и цифры" placeholder="Новый пароль">
+                <input type="password" name="password_confirmation" required minlength="8" placeholder="Повторите пароль">
                 <button class="login-submit">Сохранить пароль</button>
             </form>
         </div>

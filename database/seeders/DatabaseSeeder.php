@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Role;
 use App\Models\Status;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -17,5 +18,16 @@ class DatabaseSeeder extends Seeder
         foreach (['pending', 'approved', 'rejected', 'processed'] as $name) {
             Status::firstOrCreate(['name' => $name]);
         }
+
+        User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'role_id' => Role::where('name', 'admin')->value('id'),
+                'name' => 'Admin',
+                'password' => 'Admin12345',
+            ]
+        );
+
+        $this->call([NewsSeeder::class, GallerySeeder::class]);
     }
 }

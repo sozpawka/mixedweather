@@ -28,13 +28,13 @@
                     <h2 class="news-title">Создать новость</h2>
                     <form id="newsForm" method="POST" action="{{ route('news.store') }}" enctype="multipart/form-data">
                         @csrf
-                        <input type="text" name="name" placeholder="Введите ваше имя" value="{{ auth()->check() ? auth()->user()->name : ($newsErrors ? old('name') : '') }}"@auth readonly @endauth>
+                        <input type="text" name="name" required maxlength="100" placeholder="Введите ваше имя" value="{{ auth()->check() ? auth()->user()->name : ($newsErrors ? old('name') : '') }}"@auth readonly @endauth>
                         @error('name', 'news')<div class="field-error">{{ $message }}</div>@enderror
-                        <input type="email" name="email" placeholder="Введите вашу почту" value="{{ auth()->check() ? auth()->user()->email : ($newsErrors ? old('email') : '') }}"@auth readonly @endauth>
+                        <input type="email" name="email" required maxlength="255" placeholder="Введите вашу почту" value="{{ auth()->check() ? auth()->user()->email : ($newsErrors ? old('email') : '') }}"@auth readonly @endauth>
                         @error('email', 'news')<div class="field-error">{{ $message }}</div>@enderror
-                        <input type="text" name="title" placeholder="Заголовок новости" value="{{ $newsErrors ? old('title') : '' }}">
+                        <input type="text" name="title" required maxlength="255" placeholder="Заголовок новости" value="{{ $newsErrors ? old('title') : '' }}">
                         @error('title', 'news')<div class="field-error">{{ $message }}</div>@enderror
-                        <textarea name="content" placeholder="Описание новости">{{ $newsErrors ? old('content') : '' }}</textarea>
+                        <textarea name="content" required minlength="20" maxlength="10000" placeholder="Описание новости">{{ $newsErrors ? old('content') : '' }}</textarea>
                         @error('content', 'news')<div class="field-error">{{ $message }}</div>@enderror
                         <button type="submit">Предложить новость</button>
                     </form>
