@@ -89,10 +89,10 @@ class WeatherController extends Controller
         ]);
     }
 
-    public function threeDays(Request $request, OpenWeatherService $weather)
+    public function threeDays(Request $request, OpenMeteoService $meteo)
     {
         $city = $this->city($request);
-        $forecast = $this->loadForecast($weather, $city);
+        $forecast = $this->loadMeteo($meteo, $city);
 
         if (! $forecast) {
             return view('three-days', ['city' => $city, 'error' => true]);
@@ -102,8 +102,8 @@ class WeatherController extends Controller
         $days = [];
 
         for ($i = 0; $i < 3; $i++) {
-            $date = $forecast['now']->copy()->addDays($i);
-            $daySlots = $forecast['slots']->filter(fn ($slot) => $slot['at']->isSameDay($date))->values();
+            $date = $forecast['now']->copy()->startOfDay()->addDays($i);
+            $daySlots = $meteo->daySlots($forecast, $date);
             $used = [];
             $rows = [];
 
