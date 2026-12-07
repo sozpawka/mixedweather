@@ -21,6 +21,11 @@
     line-height:1;
     cursor:pointer;
 }
+.fav-city.active {
+    background: #E2B657;
+    color: #ffffff;
+}
+
 .fav-current-btn{
     width:100%;
     margin-top:0.52vw;
@@ -28,7 +33,7 @@
     background:var(--blue-main);
     border:none;
     border-radius:0.31vw;
-    color:var(--white);
+    color: #ffffff;
     font-size:0.73vw;
     cursor:pointer;
 }

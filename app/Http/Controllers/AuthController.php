@@ -15,7 +15,7 @@ class AuthController extends Controller
         $data = $request->validateWithBag('register', [
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => ['required', 'string', 'confirmed', 'regex:/^[!-~]+$/', Password::min(8)->letters()->numbers()],
         ], [
             'name.required' => 'Введите имя.',
             'name.max' => 'Имя не должно быть длиннее 100 символов.',
@@ -27,6 +27,7 @@ class AuthController extends Controller
             'password.min' => 'Пароль должен быть не короче 8 символов.',
             'password.letters' => 'Пароль должен содержать хотя бы одну букву.',
             'password.numbers' => 'Пароль должен содержать хотя бы одну цифру.',
+            'password.regex' => 'Пароль должен состоять из латинских букв, цифр и символов, без русских букв и пробелов.',
             'password.confirmed' => 'Пароли не совпадают.',
         ]);
 

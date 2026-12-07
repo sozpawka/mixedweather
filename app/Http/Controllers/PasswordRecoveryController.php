@@ -25,6 +25,7 @@ class PasswordRecoveryController extends Controller
 
         if (User::where('email', $email)->exists()) {
             $code = (string) random_int(100000, 999999);
+            \Log::info('Код восстановления: '.$code);
 
             Cache::put('recovery_code:'.$email, Hash::make($code), now()->addMinutes(10));
             Cache::forget('recovery_attempts:'.$email);
@@ -95,12 +96,13 @@ class PasswordRecoveryController extends Controller
         }
 
         $data = $request->validateWithBag('reset', [
-            'password' => ['required', 'string', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => ['required', 'string', 'confirmed', 'regex:/^[!-~]+$/', Password::min(8)->letters()->numbers()],
         ], [
             'password.required' => 'Введите новый пароль.',
             'password.min' => 'Пароль должен быть не короче 8 символов.',
             'password.letters' => 'Пароль должен содержать хотя бы одну букву.',
             'password.numbers' => 'Пароль должен содержать хотя бы одну цифру.',
+            'password.regex' => 'Пароль должен состоять из латинских букв, цифр и символов, без русских букв и пробелов.',
             'password.confirmed' => 'Пароли не совпадают.',
         ]);
 

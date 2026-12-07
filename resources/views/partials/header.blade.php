@@ -11,12 +11,12 @@
             @endif
             <div class="header-search">
                 <input type="text" placeholder="Впишите город для поиска">
-                <button class="search-btn"><img src="{{ asset('img/svg/search.svg') }}" alt="search"></button>
+                <button class="search-btn"><img src="{{ asset('img/png/search.png') }}" alt="search"></button>
                 <div class="search-dropdown" id="searchDropdown"></div>
             </div>
             <div class="header-right">
                 <div class="fav-wrapper">
-                    <button class="fav-btn"><img src="{{ asset('img/svg/'.($favOpen ? 'arrow-down' : 'star').'.svg') }}" class="fav-icon" alt="star"><span> В избранное </span></button>
+                    <button class="fav-btn"><img src="{{ asset('img/png/'.($favOpen ? 'arrow-down' : 'star').'.png') }}" class="fav-icon" alt="star"><span> В избранное </span></button>
                     <div class="favorites-dropdown" id="favoritesDropdown"@if($favOpen) style="display:flex"@endif>
                         <div class="fav-not-login" id="favNotLogin"@auth style="display:none"@endauth>
                             <p>Сначала нужно войти</p>
@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <button class="burger-btn">≡</button><button class="profile-btn" id="profileBtn">
-                    <img src="{{ asset('img/svg/profile.svg') }}" alt="profile">
+                    <img src="{{ asset('img/png/profile.png') }}" alt="profile">
                     <span class="profile-text">Войти</span>
                 </button>
             </div>
@@ -137,7 +137,7 @@
                 @endif
                 <input type="text" name="name" required maxlength="100" placeholder="Имя" value="{{ $errors->hasBag('register') ? old('name') : '' }}">
                 <input type="email" name="email" required maxlength="255" placeholder="Почта" value="{{ $errors->hasBag('register') ? old('email') : '' }}">
-                <input type="password" name="password" required minlength="8" pattern="(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d).{8,}" title="Минимум 8 символов, должны быть буквы и цифры" placeholder="Пароль">
+                <input type="password" name="password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d)[!-~]{8,}" title="Минимум 8 символов: латинские буквы и цифры, без русских букв и пробелов" placeholder="Пароль">
                 <input type="password" name="password_confirmation" required minlength="8" placeholder="Повторите пароль">
                 <button class="register-submit">Зарегистрироваться</button>
             </form>
@@ -187,7 +187,7 @@
                         @endforeach
                     </div>
                 @endif
-                <input type="password" name="password" required minlength="8" pattern="(?=.*[A-Za-zА-Яа-яЁё])(?=.*\d).{8,}" title="Минимум 8 символов, должны быть буквы и цифры" placeholder="Новый пароль">
+                <input type="password" name="password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d)[!-~]{8,}" title="Минимум 8 символов: латинские буквы и цифры, без русских букв и пробелов" placeholder="Новый пароль">
                 <input type="password" name="password_confirmation" required minlength="8" placeholder="Повторите пароль">
                 <button class="login-submit">Сохранить пароль</button>
             </form>

@@ -88,6 +88,6 @@ class FavoriteController extends Controller
 
     private function allowOnlyUsers(Request $request): void
     {
-        abort_unless($request->user()->role?->name === 'user', 403);
+         abort_unless(in_array($request->user()->role?->name, ['user', 'admin'], true), 403);
     }
 }

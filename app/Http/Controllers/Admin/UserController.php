@@ -39,7 +39,7 @@ class UserController extends Controller
         $data = $request->validateWithBag('user_create', [
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', Password::min(8)->letters()->numbers()],
+            'password' => ['required', 'string', 'regex:/^[!-~]+$/', Password::min(8)->letters()->numbers()],
             'role' => ['required', 'in:user,admin'],
         ], [
             'name.required' => 'Введите имя.',
@@ -51,6 +51,7 @@ class UserController extends Controller
             'password.min' => 'Пароль должен быть не короче 8 символов.',
             'password.letters' => 'Пароль должен содержать хотя бы одну букву.',
             'password.numbers' => 'Пароль должен содержать хотя бы одну цифру.',
+            'password.regex' => 'Пароль должен состоять из латинских букв, цифр и символов, без русских букв и пробелов.',
             'role.in' => 'Выберите роль из списка.',
         ]);
 
